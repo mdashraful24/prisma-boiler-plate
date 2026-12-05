@@ -28,7 +28,8 @@ The template provides the common infrastructure needed to build a REST API: type
 
 ## Requirements
 
-- Bun 1.4 or later
+- pnpm 11 or later
+- Node.js 20 or later
 - PostgreSQL
 - Redis, SMTP, and Cloudinary credentials are optional at startup
 
@@ -39,7 +40,7 @@ Redis and email connection failures are logged and the server continues running.
 ### 1. Install dependencies
 
 ```bash
-bun install
+pnpm install
 ```
 
 ### 2. Create the environment file
@@ -55,19 +56,19 @@ Update the values in `.env`, especially `DATABASE_URL`, JWT secrets, frontend or
 Add your models and enums to the split files in `prisma/schema/`, then generate the Prisma client:
 
 ```bash
-bun run prisma:generate
+pnpm run prisma:generate
 ```
 
 Create the first migration:
 
 ```bash
-bun run prisma:migrate
+pnpm run prisma:migrate
 ```
 
 ### 4. Start development
 
 ```bash
-bun run dev
+pnpm run dev
 ```
 
 The server listens on `http://localhost:5000` by default.
@@ -170,25 +171,25 @@ Import generated Prisma enums and types from `generated/prisma`; never edit the 
 
 | Command | Description |
 |---------|-------------|
-| `bun run dev` | Start the server with TypeScript watch mode |
-| `bun run build` | Create an ESM bundle in `dist/` |
-| `bun start` | Run `dist/server.js` |
-| `bun run prisma:generate` | Generate the Prisma client |
-| `bun run prisma:migrate` | Create and apply a development migration |
-| `bun run prisma:studio` | Open Prisma Studio |
-| `bun run lint:check` | Check source files with Biome |
-| `bun run lint:fix` | Apply Biome lint fixes |
-| `bun run format:check` | Check source formatting with Biome |
-| `bun run format:fix` | Apply Biome formatting |
-| `bunx tsc --noEmit` | Run a TypeScript type check |
+| `pnpm run dev` | Start the server with TypeScript watch mode |
+| `pnpm run build` | Create an ESM bundle in `dist/` |
+| `pnpm start` | Run `dist/server.js` |
+| `pnpm run prisma:generate` | Generate the Prisma client |
+| `pnpm run prisma:migrate` | Create and apply a development migration |
+| `pnpm run prisma:studio` | Open Prisma Studio |
+| `pnpm run lint:check` | Check source files with Biome |
+| `pnpm run lint:fix` | Apply Biome lint fixes |
+| `pnpm run format:check` | Check source formatting with Biome |
+| `pnpm run format:fix` | Apply Biome formatting |
+| `pnpm exec tsc --noEmit` | Run a TypeScript type check |
 
 ## Building and Running
 
 Create the production bundle:
 
 ```bash
-bun run build
-bun start
+pnpm run build
+pnpm start
 ```
 
 The bundle entry is `dist/server.js`.

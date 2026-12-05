@@ -4,14 +4,14 @@ Guidance for agents working in this repository.
 
 ## Commands
 
-- Run dev: `bun run dev`
-- Build: `bun run build`
-- Generate Prisma client: `bun run prisma:generate`
-- Migrations: `bun run prisma:migrate`
-- Lint: `bun run lint:check` (`lint:fix` to autofix)
-- Format: `bun run format:check` (`format:fix` to autofix)
+- Run dev: `pnpm run dev`
+- Build: `pnpm run build`
+- Generate Prisma client: `pnpm run prisma:generate`
+- Migrations: `pnpm run prisma:migrate`
+- Lint: `pnpm run lint:check` (`lint:fix` to autofix)
+- Format: `pnpm run format:check` (`format:fix` to autofix)
 
-Run `bunx tsc --noEmit` for a type check.
+Run `pnpm exec tsc --noEmit` for a type check.
 
 ## Conventions
 
